@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6fb">
+  <title>MobKit AI — Study Workspace</title>
+  <meta name="description" content="Ask a doubt, turn any lesson into a clean PDF, and take AI-graded tests. Made with MobKit AI.">
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="application-name" content="MobKit AI">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MobKit AI">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles-notes.css">
+  <link rel="stylesheet" href="./styles-quiz.css">
+  <link rel="stylesheet" href="./styles-dashboard.css">
+</head>
+<body>
+  <div class="page-aura" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="MobKit AI home">
+      <img class="brand-logo" src="./logo.svg" alt="">
+      <span class="brand-copy">
+        <span class="brand-line">MobKit <span class="brand-ai">AI</span></span>
+        <span class="brand-sub">Study workspace</span>
+      </span>
+    </a>
+
+    <nav class="view-tabs" aria-label="Workspace view">
+      <button class="view-tab active" type="button" data-view="study" aria-selected="true">Study</button>
+      <button class="view-tab" type="button" data-view="dashboard" aria-selected="false">Dashboard</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="status-pill" id="statusPill" type="button" title="AI connection status" aria-haspopup="dialog">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText" aria-live="polite">Connecting…</span>
+      </button>
+      <button class="ghost-btn install-btn" id="installBtn" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"></path>
+          <path d="m7 10 5 5 5-5"></path>
+          <path d="M5 21h14"></path>
+        </svg>
+        <span>Install</span>
+      </button>
+      <button class="ghost-btn" id="guideBtn" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M9.6 9a2.5 2.5 0 1 1 3.5 2.3c-.7.35-1.1.9-1.1 1.7"></path>
+          <path d="M12 17h.01"></path>
+        </svg>
+        <span>Guide</span>
+      </button>
+      <button class="profile-btn" id="profileBtn" type="button" title="Set up your study profile" aria-haspopup="dialog">
+        <span class="profile-avatar" id="profileAvatar" aria-hidden="true">S</span>
+        <span class="profile-label" id="profileLabel">Profile</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-tabs" aria-label="Workspace sections">
+    <button class="mobile-tab active" type="button" data-tab="chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"></path>
+      </svg>
+      <span>Doubt chat</span>
+    </button>
+    <button class="mobile-tab" type="button" data-tab="notes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path>
+        <path d="M14 2v6h6"></path>
+        <path d="M8 13h8M8 17h5"></path>
+      </svg>
+      <span>Short notes</span>
+    </button>
+    <button class="mobile-tab" type="button" data-tab="test">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+        <path d="m9 14 2 2 4-4"></path>
+      </svg>
+      <span>Test me</span>
+    </button>
+    <button class="mobile-tab" type="button" data-tab="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+        <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+        <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+        <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+      </svg>
+      <span>Dashboard</span>
+    </button>
+  </nav>
+
+  <main class="workspace">
+    <!-- ============ 1. DOUBT CHAT ============ -->
+    <section class="panel panel-chat active" id="panel-chat" aria-labelledby="chatTitle">
+      <header class="panel-head">
+        <span class="panel-icon icon-chat" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"></path>
+            <path d="M9.5 10.5h.01M13.5 10.5h.01"></path>
+          </svg>
+        </span>
+        <div class="panel-title">
+          <h2 id="chatTitle">Ask a doubt</h2>
+          <p>Your AI tutor, anytime</p>
+        </div>
+        <button class="icon-btn" id="chatReset" type="button" title="Clear conversation" aria-label="Clear conversation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="panel-body chat-body" id="chatMessages" aria-live="polite"></div>
+
+      <form class="composer" id="chatForm">
+        <textarea id="chatInput" rows="1" maxlength="6000" placeholder="Ask anything — concepts, formulas, homework…" aria-label="Ask a doubt"></textarea>
+        <button class="send-btn" id="chatSend" type="submit" aria-label="Send message" title="Send (Enter)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5"></path>
+            <path d="m5 12 7-7 7 7"></path>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- ============ 2. SHORT NOTES ============ -->
+    <section class="panel panel-notes" id="panel-notes" aria-labelledby="notesTitle">
+      <header class="panel-head">
+        <span class="panel-icon icon-notes" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path>
+            <path d="M14 2v6h6"></path>
+            <path d="M8 13h8M8 17h5"></path>
+          </svg>
+        </span>
+        <div class="panel-title">
+          <h2 id="notesTitle">Short notes</h2>
+          <p>Lesson in, PDF out</p>
+        </div>
+        <span class="head-chip">PDF</span>
+      </header>
+
+      <div class="panel-body" id="notesBody">
+        <div id="notesSetup" class="view">
+          <div class="intro-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"></path>
+              <path d="M19 16.5 19.7 18.3 21.5 19l-1.8.7L19 21l-.7-1.8L16.5 19l1.8-.7.7-1.8Z"></path>
+            </svg>
+            <p>Turn any lesson into clean, revision-ready notes. Download them as a branded PDF.</p>
+          </div>
+
+          <form class="form-stack" id="notesForm">
+            <div class="field">
+              <label for="notesTopic">Topic or lesson</label>
+              <input class="input" id="notesTopic" type="text" maxlength="200" placeholder="e.g. Photosynthesis for class 10" autocomplete="off" required>
+            </div>
+
+            <div class="field">
+              <label for="notesSource">Lesson description <span class="optional">optional</span></label>
+              <textarea class="textarea" id="notesSource" rows="4" maxlength="12000" placeholder="Paste the lesson text, or describe what the notes should cover…"></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="notesLevel">Level</label>
+                <select class="select" id="notesLevel">
+                  <option>Middle school</option>
+                  <option selected>High school</option>
+                  <option>College</option>
+                  <option>Competitive exam</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Length</label>
+                <div class="segmented" id="notesDetail" role="group" aria-label="Notes length">
+                  <button type="button" data-value="compact" class="active" aria-pressed="true">Compact</button>
+                  <button type="button" data-value="detailed" aria-pressed="false">Detailed</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn-primary" id="notesGenerate" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"></path>
+                <path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"></path>
+              </svg>
+              Generate notes
+            </button>
+            <p class="fineprint">The PDF arrives with MobKit AI branding and a “Made with MobKit AI” footer.</p>
+          </form>
+
+          <div class="example-row">
+            <span>Try</span>
+            <button type="button" class="example-chip" data-notes-example="Photosynthesis">Photosynthesis</button>
+            <button type="button" class="example-chip" data-notes-example="Newton's laws of motion">Newton's laws</button>
+            <button type="button" class="example-chip" data-notes-example="Causes of World War II">World War II</button>
+          </div>
+        </div>
+
+        <div id="notesLoading" class="loading-state view" hidden>
+          <div class="loader-orb">
+            <img src="./logo.svg" alt="">
+            <span class="orbit-dot"></span>
+          </div>
+          <h3>Writing your notes…</h3>
+          <p id="notesLoadingText">Finding the key ideas…</p>
+          <div class="skeleton-lines" aria-hidden="true">
+            <span></span><span></span><span class="short"></span>
+          </div>
+        </div>
+
+        <div id="notesResult" class="view" hidden>
+          <div class="result-toolbar">
+            <button type="button" class="ghost-sm" id="notesBack">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+              New notes
+            </button>
+            <div class="toolbar-actions">
+              <button type="button" class="ghost-sm" id="notesCopy" title="Copy as text">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Copy
+              </button>
+              <button type="button" class="btn-sm" id="notesDownload">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12"></path>
+                  <path d="m7 10 5 5 5-5"></path>
+                  <path d="M5 21h14"></path>
+                </svg>
+                Download PDF
+              </button>
+            </div>
+          </div>
+          <article class="notes-doc" id="notesDoc"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. TEST ============ -->
+    <section class="panel panel-test" id="panel-test" aria-labelledby="testTitle">
+      <header class="panel-head">
+        <span class="panel-icon icon-test" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            <path d="m9 14 2 2 4-4"></path>
+          </svg>
+        </span>
+        <div class="panel-title">
+          <h2 id="testTitle">Test yourself</h2>
+          <p>MCQ or written, AI graded</p>
+        </div>
+        <span class="head-chip head-chip-amber">AI</span>
+      </header>
+
+      <div class="panel-body" id="testBody">
+        <div id="testSetup" class="view">
+          <div class="intro-note intro-amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18h6"></path>
+              <path d="M10 22h4"></path>
+              <path d="M15.1 14.5A6 6 0 1 0 8.9 14.5c.7.4 1.1 1.1 1.1 2h4c0-.9.4-1.6 1.1-2Z"></path>
+            </svg>
+            <p>Pick a format, let MobKit AI build the test, then check your answers. Written answers can be typed or uploaded as photos.</p>
+          </div>
+
+          <form class="form-stack" id="testForm">
+            <div class="field">
+              <label for="testTopic">Topic</label>
+              <input class="input" id="testTopic" type="text" maxlength="200" placeholder="e.g. The water cycle" autocomplete="off" required>
+            </div>
+
+            <div class="field">
+              <label for="testSource">Lesson notes <span class="optional">optional</span></label>
+              <textarea class="textarea" id="testSource" rows="3" maxlength="12000" placeholder="Paste the lesson text so the test matches your syllabus…"></textarea>
+            </div>
+
+            <div class="field">
+              <label>Question type</label>
+              <div class="type-cards" id="testType" role="group" aria-label="Question type">
+                <button type="button" class="type-card active" data-type="mcq" aria-pressed="true">
+                  <span class="type-glyph" aria-hidden="true">A</span>
+                  <span class="type-copy"><strong>MCQ</strong><span>Pick from options</span></span>
+                </button>
+                <button type="button" class="type-card" data-type="qa" aria-pressed="false">
+                  <span class="type-glyph glyph-qa" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20h9"></path>
+                      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                    </svg>
+                  </span>
+                  <span class="type-copy"><strong>Q&amp;A</strong><span>Write or upload photos</span></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="testDifficulty">Difficulty</label>
+                <select class="select" id="testDifficulty">
+                  <option>Easy</option>
+                  <option selected>Medium</option>
+                  <option>Hard</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Questions</label>
+                <div class="segmented" id="testCount" role="group" aria-label="Number of questions">
+                  <button type="button" data-value="5" class="active" aria-pressed="true">5</button>
+                  <button type="button" data-value="10" aria-pressed="false">10</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn-primary" id="testGenerate" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12h16"></path>
+                <path d="m14 6 6 6-6 6"></path>
+              </svg>
+              Generate test
+            </button>
+            <p class="fineprint">Q&amp;A tests can be graded from typed answers or photos of your notebook.</p>
+          </form>
+        </div>
+
+        <div id="testLoading" class="loading-state view" hidden>
+          <div class="loader-orb loader-amber">
+            <img src="./logo.svg" alt="">
+            <span class="orbit-dot"></span>
+          </div>
+          <h3>Building your test…</h3>
+          <p id="testLoadingText">Choosing the right questions…</p>
+          <div class="skeleton-lines" aria-hidden="true">
+            <span></span><span></span><span class="short"></span>
+          </div>
+        </div>
+
+        <div id="testQuiz" class="view" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="dashboard" id="dashboardView" hidden aria-labelledby="dashTitle">
+    <div class="dash-inner">
+      <header class="dash-hero">
+        <div class="dash-hero-copy">
+          <span class="dash-eyebrow" id="dashDate">Your study dashboard</span>
+          <h1 id="dashTitle">Good evening, <span id="dashName">student</span>.</h1>
+          <p>Your progress, plan and recent work — all in one place.</p>
+          <div class="dash-hero-actions">
+            <button class="btn-sm" type="button" data-dash-go="chat">Ask a doubt</button>
+            <button class="ghost-sm" type="button" data-dash-go="notes">Make notes</button>
+            <button class="ghost-sm" type="button" data-dash-go="test">Take a test</button>
+            <span class="dash-class-pill" id="dashClassPill">Class 10</span>
+          </div>
+        </div>
+
+        <div class="quota-card">
+          <div class="quota-ring" id="dashQuotaRing" style="--p:0" role="img" aria-label="Daily AI quota used">
+            <div class="quota-ring-inner">
+              <strong id="dashQuotaCount">0</strong>
+              <span id="dashQuotaGoal">/30</span>
+            </div>
+          </div>
+          <div class="quota-copy">
+            <strong>Daily AI quota</strong>
+            <span id="dashQuotaText">30 AI actions left today</span>
+            <div class="quota-bar"><span id="dashQuotaFill"></span></div>
+            <button class="quota-edit" id="dashEditProfile" type="button">Adjust daily goal</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="dash-stats" id="dashStats"></div>
+
+      <div class="dash-grid">
+        <section class="dash-card dash-week-card">
+          <header class="dash-card-head">
+            <div>
+              <span class="dash-eyebrow">Momentum</span>
+              <h2>This week</h2>
+            </div>
+            <span class="dash-meta" id="dashWeekTotal"></span>
+          </header>
+          <div class="week-chart" id="dashWeekChart"></div>
+        </section>
+
+        <section class="dash-card dash-focus-card">
+          <header class="dash-card-head">
+            <div>
+              <span class="dash-eyebrow">Smart next step</span>
+              <h2>Focus next</h2>
+            </div>
+          </header>
+          <div class="focus-list" id="dashFocus"></div>
+        </section>
+      </div>
+
+      <div class="dash-grid dash-grid-split">
+        <section class="dash-card dash-timetable-card">
+          <header class="dash-card-head">
+            <div>
+              <span class="dash-eyebrow">AI planner</span>
+              <h2>Weekly timetable</h2>
+            </div>
+            <div class="tt-controls">
+              <label class="tt-hours" for="dashTimetableHours">Hours/day
+                <select id="dashTimetableHours">
+                  <option value="1">1</option>
+                  <option value="2" selected>2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+              </label>
+              <button class="btn-sm" id="dashTimetableGenerate" type="button">Generate plan</button>
+            </div>
+          </header>
+          <div class="timetable-host" id="dashTimetable"></div>
+        </section>
+
+        <section class="dash-card dash-goals-card">
+          <header class="dash-card-head">
+            <div>
+              <span class="dash-eyebrow">Improvement</span>
+              <h2>My goals</h2>
+            </div>
+          </header>
+          <form class="goal-form" id="dashGoalForm">
+            <input class="input" id="dashGoalInput" type="text" maxlength="180" placeholder="e.g. Score 85% in science" autocomplete="off">
+            <button class="btn-sm" type="submit">Add</button>
+          </form>
+          <ul class="goal-list" id="dashGoalList"></ul>
+          <p class="dash-hint">Goals are used by the AI timetable and focus suggestions. Tick them off as you improve.</p>
+        </section>
+      </div>
+
+      <section class="dash-card dash-recents-card">
+        <header class="dash-card-head">
+          <div>
+            <span class="dash-eyebrow">History</span>
+            <h2>Recent study <span class="dash-meta" id="dashRecentsCount"></span></h2>
+          </div>
+          <div class="recent-filters" id="dashFilters" role="group" aria-label="Filter recent study">
+            <button type="button" data-filter="all" class="active" aria-pressed="true">All</button>
+            <button type="button" data-filter="chat" aria-pressed="false">Doubts</button>
+            <button type="button" data-filter="notes" aria-pressed="false">Notes</button>
+            <button type="button" data-filter="test" aria-pressed="false">Tests</button>
+          </div>
+        </header>
+        <div class="recent-list" id="dashRecents"></div>
+      </section>
+
+      <footer class="dash-foot">
+        <span>Made with <strong>MobKit AI</strong></span>
+        <span>Your profile, history and goals stay in this browser.</span>
+      </footer>
+    </div>
+  </section>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Guide modal -->
+  <div class="modal-backdrop" id="guideModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Quick guide</span>
+          <h2 id="guideTitle">Your study desk</h2>
+        </div>
+        <button class="icon-btn" id="guideClose" type="button" aria-label="Close guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="guide-list">
+        <div class="guide-item">
+          <span class="guide-num">01</span>
+          <div>
+            <h3>Ask a doubt</h3>
+            <p>Chat with MobKit AI about any concept. Ask for examples, a simpler explanation, or a step-by-step solution.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">02</span>
+          <div>
+            <h3>Make short notes</h3>
+            <p>Give a topic and paste your lesson if you have it. MobKit AI writes revision notes, then builds a polished PDF with the MobKit logo and “Made with MobKit AI”.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">03</span>
+          <div>
+            <h3>Take a test</h3>
+            <p>Choose MCQ or Q&amp;A. For written answers, type them or add up to three photos from your gallery — MobKit AI reads them and marks each answer.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">04</span>
+          <div>
+            <h3>Track your progress</h3>
+            <p>Open Dashboard for your streak, test averages, daily AI quota, an AI-made weekly timetable, improvement goals, and every recent study session.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+        </svg>
+        <p>Your key is saved only in this browser and sent only to Gemini. Free-tier prompts and photos may be used by Google to improve its products — don’t upload sensitive documents.</p>
+      </div>
+
+      <div class="guide-key" id="guideKeyRow" hidden>
+        <div>
+          <strong>Gemini access</strong>
+          <span id="guideKeyText">No key added yet</span>
+        </div>
+        <button class="btn-soft btn-mini" id="guideKeyBtn" type="button">Add key</button>
+      </div>
+
+      <div class="modal-foot">
+        <span>Made with <strong>MobKit AI</strong></span>
+        <span id="guideModel">Gemini</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Study profile modal -->
+  <div class="modal-backdrop" id="profileModal" hidden>
+    <div class="modal profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Study profile</span>
+          <h2 id="profileTitle">Welcome to MobKit AI</h2>
+        </div>
+        <button class="icon-btn" id="profileClose" type="button" aria-label="Close profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p class="profile-intro" id="profileIntro">Tell MobKit a little about your studies. This shapes your dashboard, timetable, notes and tests.</p>
+
+      <form class="profile-form" id="profileForm" novalidate>
+        <div class="field">
+          <label for="profileName">Your name <span class="optional">optional</span></label>
+          <input class="input" id="profileName" type="text" maxlength="60" autocomplete="name" placeholder="e.g. Harsha">
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="profileClass">Class</label>
+            <select class="select" id="profileClass"></select>
+          </div>
+          <div class="field">
+            <label for="profileGoal">Daily AI goal</label>
+            <input class="input" id="profileGoal" type="number" min="5" max="200" step="5" value="30" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="profileSubjects">Subjects <span class="optional">comma separated</span></label>
+          <input class="input" id="profileSubjects" type="text" maxlength="200" list="profileSubjectList" autocomplete="off" placeholder="Maths, Science, English">
+          <datalist id="profileSubjectList"></datalist>
+        </div>
+
+        <p class="key-error" id="profileError" role="alert" hidden></p>
+
+        <button class="btn-primary" id="profileSave" type="submit">Start studying</button>
+        <button class="profile-skip" id="profileSkip" type="button">Skip for now</button>
+      </form>
+
+      <div class="key-privacy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+        </svg>
+        <p>This profile is stored only in this browser. No account, password or personal data is sent to a MobKit server.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gemini key modal -->
+  <div class="modal-backdrop" id="keyModal" hidden>
+    <div class="modal key-modal" role="dialog" aria-modal="true" aria-labelledby="keyTitle">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Gemini access</span>
+          <h2 id="keyTitle">Connect Gemini</h2>
+        </div>
+        <button class="icon-btn" id="keyClose" type="button" aria-label="Close key settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p class="key-intro">MobKit AI runs entirely in your browser. Connect your own free Google AI Studio key once — it stays on this device and is sent only to Google.</p>
+
+      <div class="key-steps" aria-label="One-time key setup">
+        <div class="key-step">
+          <span class="key-step-num">1</span>
+          <div>
+            <strong>Open Google AI Studio</strong>
+            <p>Sign in with any Google account. MobKit never sees your password.</p>
+          </div>
+          <a class="btn-soft btn-mini" id="keyOpenStudio" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Open AI Studio</a>
+        </div>
+        <div class="key-step">
+          <span class="key-step-num">2</span>
+          <div>
+            <strong>Create a free API key</strong>
+            <p>Click “Create API key”, keep the default project, then copy the key that starts with AIza…</p>
+          </div>
+        </div>
+        <div class="key-step">
+          <span class="key-step-num">3</span>
+          <div>
+            <strong>Paste it here</strong>
+            <p>Use the paste button below. MobKit checks the key with Google and saves it in this browser.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="key-note">Why isn’t this automatic? Google does not let third-party websites create API keys on your behalf. This one-time step keeps the key private and under your control.</p>
+
+      <div class="key-current" id="keyCurrent" hidden>
+        <span class="key-current-label">Saved key</span>
+        <code id="keyCurrentValue">••••</code>
+        <span class="key-current-model" id="keyCurrentModel">Gemini</span>
+      </div>
+
+      <form id="keyForm" novalidate>
+        <label class="key-label" for="keyInput">Gemini API key</label>
+        <div class="key-input-row">
+          <input class="input" id="keyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your AI Studio key (starts with AIza…)">
+          <button class="key-show" id="keyPaste" type="button">Paste</button>
+          <button class="key-show" id="keyShow" type="button" aria-label="Show key">Show</button>
+        </div>
+        <p class="key-help">A free Google account is enough. Your key is never sent to MobKit — only to Google’s Gemini API.</p>
+
+        <div class="key-model-row" id="keyModelRow" hidden>
+          <label class="key-label" for="keyModel">Model</label>
+          <select class="select" id="keyModel"></select>
+        </div>
+
+        <p class="key-error" id="keyError" role="alert" hidden></p>
+
+        <button class="btn-primary key-save" id="keySave" type="submit">Save key</button>
+        <button class="key-remove" id="keyRemove" type="button" hidden>Remove this key</button>
+      </form>
+
+      <div class="key-privacy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+        </svg>
+        <p>Your key is stored in this browser and sent only to Google. Free-tier prompts and photos may be used by Google to improve its products — avoid sensitive personal documents.</p>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">MobKit AI needs JavaScript enabled to run.</div>
+  </noscript>
+
+  <script src="./vendor/jspdf.umd.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

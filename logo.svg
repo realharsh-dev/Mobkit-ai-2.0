@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="MobKit AI logo">
+  <defs>
+    <linearGradient id="mobkit-base" x1="28" y1="18" x2="228" y2="242" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6484FF"/>
+      <stop offset=".52" stop-color="#4E6BFF"/>
+      <stop offset="1" stop-color="#0FC7AA"/>
+    </linearGradient>
+    <linearGradient id="mobkit-sheen" x1="128" y1="4" x2="128" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mobkit-spark" x1="104" y1="56" x2="152" y2="122" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#E8FFFB"/>
+    </linearGradient>
+    <filter id="mobkit-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <rect x="4" y="4" width="248" height="248" rx="64" fill="url(#mobkit-base)"/>
+  <path d="M68 4h120c33 0 56 23 64 56v22C222 45 181 24 128 24S34 45 4 82V60C12 27 35 4 68 4Z" fill="url(#mobkit-sheen)"/>
+
+  <circle cx="128" cy="88" r="43" fill="#ffffff" opacity=".12" filter="url(#mobkit-soft)"/>
+  <path d="M128 50c4.8 23.4 12 30.6 35.4 35.4-23.4 4.8-30.6 12-35.4 35.4-4.8-23.4-12-30.6-35.4-35.4 23.4-4.8 30.6-12 35.4-35.4Z" fill="url(#mobkit-spark)"/>
+  <circle cx="184" cy="57" r="4.5" fill="#ffffff" opacity=".55"/>
+  <circle cx="72" cy="70" r="3" fill="#ffffff" opacity=".4"/>
+
+  <path d="M44 154c24-11 52-7 80 7v48c-28-14-56-18-80-7v-48Z" fill="#ffffff" fill-opacity=".96"/>
+  <path d="M212 154c-24-11-52-7-80 7v48c28-14 56-18 80-7v-48Z" fill="#ffffff" fill-opacity=".96"/>
+  <path d="M128 163v46" stroke="#4E6BFF" stroke-opacity=".32" stroke-width="5" stroke-linecap="round"/>
+  <path d="M62 170c14-4 28-2 44 5M62 184c14-4 28-2 44 5" stroke="#4E6BFF" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>
+  <path d="M194 170c-14-4-28-2-44 5M194 184c-14-4-28-2-44 5" stroke="#4E6BFF" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>
+
+  <path d="M26 214h204c-8 22-28 38-52 38H78c-24 0-44-16-52-38Z" fill="#0B1B45" opacity=".08"/>
+</svg>
